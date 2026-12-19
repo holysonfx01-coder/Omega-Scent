@@ -1,1 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMEGA SCENTS - Luxury in Every Drop</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff8f0;color:#222}
+header{background:#0f0f0f;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header h1{font-size:19px} header h1 span{color:#d4a24e}
+.cart-btn{background:#d4a24e;border:none;padding:9px 14px;border-radius:20px;font-weight:bold}
+.admin-btn{background:#fff;border:none;padding:9px 12px;border-radius:20px;font-weight:bold}
+.hero{background:#111;color:#fff;text-align:center;padding:70px 20px}
+.hero h2{font-size:34px;line-height:1.2} .hero h2 span{color:#d4a24e}
+.hero p{max-width:600px;margin:12px auto 18px;color:#e8dcc3;line-height:1.5}
+.hero button{background:#d4a24e;border:none;padding:13px 26px;border-radius:30px;font-weight:bold}
+.badge{background:#d4a24e;color:#000;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:bold;display:inline-block;margin-bottom:10px}
+.section-title{text-align:center;padding:30px 20px 10px}
+.price-box{max-width:700px;margin:18px auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+.price-box h3{text-align:center;padding:14px;background:#111;color:#fff}
+.price-box table{width:100%;border-collapse:collapse} .price-box th,.price-box td{padding:12px;text-align:center;border-bottom:1px solid #eee}
+.controls{padding:15px;text-align:center} .controls input{padding:11px;border:1px solid #ddd;border-radius:25px;width:260px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;padding:10px 20px 35px;max-width:1100px;margin:auto}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px rgba(0,0,0,.08);text-align:center;padding-bottom:16px;position:relative}
+.card img{width:100%;height:260px;object-fit:cover}
+.tag{position:absolute;top:10px;left:10px;background:#000;color:#fff;font-size:11px;font-weight:bold;padding:5px 10px;border-radius:20px}
+.card h3{margin:12px 0 4px} .card .desc{color:#777;font-size:14px;padding:0 12px;line-height:1.5;min-height:40px}
+.sizes{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.sizes button{border:1px solid #ddd;background:#fff;padding:8px 11px;border-radius:20px}
+.sizes button.active{background:#111;color:#fff}
+.price{color:#b8860b;font-weight:bold;font-size:19px;margin:10px 0}
+.card button.add{background:#111;color:#fff;border:none;padding:11px 20px;border-radius:20px}
+.about{max-width:800px;margin:20px auto;padding:25px 20px;text-align:center;line-height:1.6}
+footer{background:#111;color:#aaa;text-align:center;padding:18px;font-size:13px}
+#cartDrawer{position:fixed;right:-100%;top:0;width:340px;max-width:90%;height:100%;background:#fff;padding:18px;transition:.3s;z-index:20;overflow-y:auto;box-shadow:-5px 0 20px rgba(0,0,0,.2)}
+#cartDrawer.open{right:0}
+.cart-item{display:flex;gap:10px;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:10px;align-items:center}
+.cart-item img{width:55px;height:55px;object-fit:cover;border-radius:8px} .cart-item div{flex:1}
+.remove{color:red;font-size:13px} .total{font-weight:bold;font-size:18px;margin:12px 0}
+.checkout{width:100%;background:#d4a24e;border:none;padding:13px;border-radius:10px;font-weight:bold}
+.close{float:right;font-size:22px}
+#adminBox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#f4f4f4;z-index:100;overflow-y:auto;padding:18px}
+.admin-card{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px}
+.admin-card input,.admin-card textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.admin-card img{width:110px;height:110px;object-fit:cover;border-radius:10px}
+.btn{border:none;padding:10px 16px;border-radius:20px;font-weight:bold;margin:4px}
+.btn-gold{background:#d4a24e} .btn-black{background:#111;color:#fff} .btn-red{background:#e53935;color:#fff} .btn-green{background:#25D366;color:#fff}
+/* WHATSAPP */
+.wa-float{position:fixed;bottom:18px;right:18px;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 5px 18px rgba(0,0,0,.3);z-index:50}
+#waChat{display:none;position:fixed;bottom:85px;right:18px;width:320px;max-width:92%;background:#fff;border-radius:14px;box-shadow:0 10px 25px rgba(0,0,0,.25);overflow:hidden;z-index:51}
+#waChat .wa-head{background:#075E54;color:#fff;padding:13px;display:flex;gap:10px;align-items:center}
+#waChat .wa-body{padding:13px;background:#ECE5DD}
+.wa-msg{background:#fff;padding:10px;border-radius:10px;font-size:14px;line-height:1.5;margin-bottom:10px}
+.wa-opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #ddd;padding:10px;border-radius:20px;margin-bottom:7px}
+.wa-input{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:7px}
+.wa-start{width:100%;background:#25D366;color:#fff;border:none;padding:12px;border-radius:20px;font-weight:bold}
+</style>
+</head>
+<body>
 
+<header>
+<h1>OMEGA <span>SCENTS</span></h1>
+<div><button class="admin-btn" onclick="openAdmin()">Admin</button> <button class="cart-btn" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button></div>
+</header>
+
+<section class="hero">
+<span class="badge">NEW SIGNATURE COLLECTION</span>
+<h2>OMEGA SCENTS<br><span>Luxury in Every Drop.</span></h2>
+<p>Discover our five exclusive signature blends. Beautifully blended. Exceptional quality. Unforgettable scents.</p>
+<button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop The Collection</button>
+</section>
+
+<div class="section-title"><h2>New Signature Collection</h2><p>Find Your Signature Scent.</p></div>
+
+
+<div class="controls" id="shop"><input type="text" id="search" placeholder="Search perfume..." onkeyup="render()"></div>
+<div class="grid" id="productGrid"></div>
+
+<section class="about"><h2>Why Omega Scents?</h2><p>Beautifully blended. Exceptional quality. Unforgettable scents.</p><p><b>Find Your Signature Scent.</b></p><br><p><b>WhatsApp:</b> +234 907 578 8185</p><br><button onclick="toggleWhatsApp()" style="background:#25D366;color:#fff;border:none;padding:12px 26px;border-radius:30px;font-weight:bold">💬 Chat on WhatsApp</button></section>
+<footer>© 2026 OMEGA SCENTS. Find Your Signature Scent.</footer>
+
+<div id="cartDrawer"><span class="close" onclick="toggleCart()">×</span><h2>Your Cart</h2><div id="cartItems"></div><div class="total">Total: ₦<span id="cartTotal">0</span></div><button class="checkout" onclick="checkout()">Checkout on WhatsApp</button></div>
+
+<div class="wa-float" onclick="toggleWhatsApp()">💬</div>
+<div id="waChat">
+<div class="wa-head"><div style="width:40px;height:40px;background:#d4a24e;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#000;font-weight:bold">O</div><div><b>OMEGA SCENTS</b><br><small>● Online - Replies fast</small></div><span style="margin-left:auto;cursor:pointer" onclick="toggleWhatsApp()">×</span></div>
+<div class="wa-body">
+<div class="wa-msg">Hello! 👋 Welcome to OMEGA SCENTS. How can I help you?</div>
+<button class="wa-opt" onclick="sendWhatsApp('Hello OMEGA SCENTS! I want to order a perfume')">🛍️ I want to order a perfume</button>
+<button class="wa-opt" onclick="sendWhatsApp('Hello! Can I see your price list?')">💰 What is your price list?</button>
+<button class="wa-opt" onclick="sendWhatsApp('Hello! Do you deliver to my location?')">🚚 Do you deliver to my location?</button>
+<input class="wa-input" id="waName" placeholder="Your Name">
+<input class="wa-input" id="waMessage" placeholder="Type your message...">
+<button class="wa-start" onclick="sendCustomWhatsApp()">Send Message on WhatsApp →</button>
+</div>
+</div>
+
+<div id="adminBox"><h2>OMEGA SCENTS - Backend</h2><p>Upload pictures, edit names. Password: omega123</p><br><button class="btn btn-gold" onclick="closeAdmin()">← Back to Website</button><button class="btn btn-green" onclick="addNewProduct()">+ Add New Perfume</button><button class="btn btn-red" onclick="resetAll()">Reset All</button><hr><br><div id="adminList"></div></div>
+
+<script>
+var prices={"30ml":15000,"20ml":11000,"10ml":6500,"6ml":3000};
+var defaultProducts=[
+{id:1,name:"ONYX SPARK",desc:"Bold, dark and powerful. For those who enter and own the room.",img:"onyx.jpg"},
+{id:2,name:"CANDY CRÈME",desc:"Sweet, soft and addictive. Warm vanilla with a playful candy touch.",img:"candy.jpg"},
+{id:3,name:"ICE FROST",desc:"Fresh, cool and clean. Crisp and refreshing like cold morning air.",img:"ice.jpg"},
+{id:4,name:"IMPERIAL GOLDEN OUD",desc:"Royal, rich and luxurious. Deep oud with golden warmth.",img:"imperial.jpg"},
+{id:5,name:"VELF BLUSH",desc:"Elegant, soft and romantic. A beautiful floral blush that lingers.",img:"velf.jpg"}
+];
+var products;
+try{ products=JSON.parse(localStorage.getItem('omegaProducts')||JSON.stringify(defaultProducts)); }catch(e){ products=defaultProducts; }
+if(products[0] && products[0].img.indexOf('unsplash')!==-1){ products=JSON.parse(JSON.stringify(defaultProducts)); }
+var selected={}; var cart=[];
+for(var i=0;i<products.length;i++){ selected[products[i].id]="30ml"; }
+function saveBackend(){ try{ localStorage.setItem('omegaProducts',JSON.stringify(products)); }catch(e){} }
+function render(){
+var q=document.getElementById('search')?document.getElementById('search').value.toLowerCase():"";
+var grid=document.getElementById('productGrid'); if(!grid) return;
+var html="";
+for(var i=0;i<products.length;i++){
+var p=products[i]; if(p.name.toLowerCase().indexOf(q)===-1) continue;
+html+='<div class="card"><span class="tag">NEW SIGNATURE</span><img src="'+p.img+'"><h3>'+p.name+'</h3><div class="desc">'+p.desc+'</div><div class="sizes">';
+var sizes=Object.keys(prices);
+for(var s=0;s<sizes.length;s++){ var sz=sizes[s]; html+='<button class="'+(selected[p.id]===sz?'active':'')+'" onclick="selectSize('+p.id+',\''+sz+'\')">'+sz+'</button>'; }
+html+='</div><div class="price">₦'+prices[selected[p.id]].toLocaleString()+'</div><button class="add" onclick="addToCart('+p.id+')">Add to Cart - '+selected[p.id]+'</button></div>';
+}
+grid.innerHTML=html;
+}
+function selectSize(id,size){ selected[id]=size; render(); }
+function addToCart(id){ var p=null; for(var i=0;i<products.length;i++){ if(products[i].id===id) p=products[i]; } var size=selected[id]; cart.push({name:p.name,size:size,price:prices[size],img:p.img}); updateCart(); alert(p.name+" ("+size+") added to cart!"); }
+function updateCart(){ document.getElementById('cartCount').innerText=cart.length; var box=document.getElementById('cartItems'); box.innerHTML=""; var total=0; for(var i=0;i<cart.length;i++){ total+=cart[i].price; box.innerHTML+='<div class="cart-item"><img src="'+cart[i].img+'"><div><b>'+cart[i].name+'</b><br>'+cart[i].size+' - ₦'+cart[i].price.toLocaleString()+'</div><span class="remove" onclick="removeItem('+i+')">Remove</span></div>'; } document.getElementById('cartTotal').innerText=total.toLocaleString(); if(cart.length===0) box.innerHTML="<p>Cart is empty</p>"; }
+function removeItem(i){ cart.splice(i,1); updateCart(); }
+function toggleCart(){ document.getElementById('cartDrawer').classList.toggle('open'); }
+function checkout(){ if(cart.length===0){ alert("Your cart is empty!"); return; } var msg="Hello OMEGA SCENTS! I want to order:%0A"; for(var i=0;i<cart.length;i++){ msg+="- "+cart[i].name+" ("+cart[i].size+") - ₦"+cart[i].price.toLocaleString()+"%0A"; } msg+="Total: ₦"+document.getElementById('cartTotal').innerText; window.open("https://wa.me/2349075788185?text="+msg,"_blank"); }
+function toggleWhatsApp(){ var box=document.getElementById('waChat'); box.style.display=(box.style.display==="block")?"none":"block"; }
+function sendWhatsApp(message){ window.open("https://wa.me/2349075788185?text="+encodeURIComponent(message),"_blank"); }
+function sendCustomWhatsApp(){ var name=document.getElementById('waName').value||"Customer"; var msg=document.getElementById('waMessage').value||"Hello OMEGA SCENTS! I want to ask about your perfumes"; var full="Hello OMEGA SCENTS! My name is "+name+". "+msg; window.open("https://wa.me/2349075788185?text="+encodeURIComponent(full),"_blank"); }
+function openAdmin(){ var pass=prompt("Enter Admin Password:"); if(pass!=="omega123"){ alert("Wrong password!"); return; } document.getElementById('adminBox').style.display="block"; renderAdmin(); }
+function closeAdmin(){ document.getElementById('adminBox').style.display="none"; render(); }
+function renderAdmin(){ var box=document.getElementById('adminList'); var html=""; for(var i=0;i<products.length;i++){ var p=products[i]; html+='<div class="admin-card"><img src="'+p.img+'"><br><br><label><b>Perfume Name</b></label><input value="'+p.name+'" onchange="editProduct('+p.id+',\'name\',this.value)"><label><b>Description</b></label><textarea onchange="editProduct('+p.id+',\'desc\',this.value)">'+p.desc+'</textarea><label><b>Upload Main Picture</b></label><br><input type="file" accept="image/*" onchange="uploadImage(event,'+p.id+')"><br><br><button class="btn btn-black" onclick="saveBackend();render();alert(\'Saved!\')">Save</button><button class="btn btn-red" onclick="deleteProduct('+p.id+')">Delete</button></div>'; } box.innerHTML=html; }
+function editProduct(id,field,value){ for(var i=0;i<products.length;i++){ if(products[i].id===id) products[i][field]=value; } saveBackend(); render(); }
+function uploadImage(event,id){ var file=event.target.files[0]; if(!file) return; var reader=new FileReader(); reader.onload=function(e){ for(var i=0;i<products.length;i++){ if(products[i].id===id) products[i].img=e.target.result; } saveBackend(); render(); renderAdmin(); alert("Picture updated!"); }; reader.readAsDataURL(file); }
+function addNewProduct(){ var newId=Date.now(); products.push({id:newId,name:"NEW PERFUME",desc:"Write description here",img:"onyx.jpg"}); selected[newId]="30ml"; saveBackend(); render(); renderAdmin(); }
+function deleteProduct(id){ if(!confirm("Delete this perfume?")) return; var newArr=[]; for(var i=0;i<products.length;i++){ if(products[i].id!==id) newArr.push(products[i]); } products=newArr; saveBackend(); render(); renderAdmin(); }
+function resetAll(){ if(!confirm("Reset to original 5 perfumes?")) return; try{ localStorage.removeItem('omegaProducts'); }catch(e){} products=JSON.parse(JSON.stringify(defaultProducts)); saveBackend(); render(); renderAdmin(); }
+render(); updateCart();
+</script>
+</body>
+</html>
